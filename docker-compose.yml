@@ -1,0 +1,13 @@
+version: '3.8'
+
+services:
+  pdf-pipeline:
+    build: .
+    volumes:
+      - ./input_data:/app/input_data
+      - ./output_data:/app/output_data
+    environment:
+      - PYTHONUNBUFFERED=1
+    # Example usage:
+    # docker-compose run pdf-pipeline --input-dir input_data --output-format sqlite
+    # docker-compose run pdf-pipeline --input-dir input_data --output-format parquet --confidence-threshold 0.5
